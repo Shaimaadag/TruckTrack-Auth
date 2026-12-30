@@ -98,7 +98,7 @@ settings using .NET User Secrets or environment variables.
 | Jwt:Key | Jwt__Key | JWT signing key |
 | EmailSettings:Username | EmailSettings__Username | Mailtrap SMTP username |
 | EmailSettings:Password | EmailSettings__Password | Mailtrap SMTP password |
-
+| Optional demo data | TRUCKTRACK_DEMO_ADMIN_PASSWORD | Optional administrator password for initial demo data seeding |
 Use the following command format to configure each secret locally:
 
 ```bash
@@ -164,4 +164,3 @@ http://localhost:4200
 Shaimaa
 
 Authentication assignment based on the TruckTrack team project.
-| Optional demo data | TRUCKTRACK_DEMO_ADMIN_PASSWORD | Optional administrator password for initial demo data seeding |
