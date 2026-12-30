@@ -24,6 +24,8 @@ using TruckTrack.Infra.Security;
 using TruckTrack.Infra.Service;
 using TruckTrack.Infra.Storage;
 using TruckTrack.Infrastructure.Repositories;
+using System.Threading.Channels;
+using TruckTrack.Api.Workers;
 
 var builder = WebApplication.CreateBuilder(args);
 // Configure email settings and register the email service
@@ -94,11 +96,13 @@ builder.Services.AddScoped<ITruckRepository, TruckRepository>();
 builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
 builder.Services.AddScoped<IZoneRepository, ZoneRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IPasswordResetTokenRepository, PasswordResetTokenRepository>();
 builder.Services.AddScoped<ITripRepository, TripRepository>();
 builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
 builder.Services.AddScoped<IDashboardRepository, DashboardRepository>();
 builder.Services.AddScoped<IAlertsRepository, AlertsRepository>();
 builder.Services.AddScoped<ILocationPingRepository, LocationPingRepository>();
+
 
 // 5. Security & Services
 builder.Services.Configure<JwtSettings>(
@@ -180,6 +184,11 @@ builder.Services
     });
 
 builder.Services.AddAuthorization();
+
+builder.Services.AddSingleton(
+    Channel.CreateBounded<string>(100));
+
+builder.Services.AddHostedService<PasswordResetWorker>();
 
 // 8. Build Application
 var app = builder.Build();

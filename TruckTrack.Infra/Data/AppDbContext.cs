@@ -15,6 +15,7 @@ namespace TruckTrack.Infra.Data
         public DbSet<LocationPing> LocationPings => Set<LocationPing>();
         public DbSet<Alert> Alerts => Set<Alert>();
         public DbSet<Notification> Notifications => Set<Notification>();
+        public DbSet<PasswordResetToken> PasswordResetTokens=> Set<PasswordResetToken>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

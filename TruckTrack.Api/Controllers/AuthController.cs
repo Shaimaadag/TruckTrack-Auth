@@ -28,6 +28,7 @@ public async Task<IActionResult> Register([FromBody] RegisterDto dto)
     return StatusCode(StatusCodes.Status201Created, new { message });
 }
 
+
         [HttpPost("create-account")]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> CreateAccount([FromBody] CreateAccountDto dto)
@@ -47,5 +48,31 @@ public async Task<IActionResult> Register([FromBody] RegisterDto dto)
             await auth.ChangePasswordAsync(userId, dto);
             return Ok(new { message = "Password changed successfully." });
         }
+    
+[HttpPost("forgot-password")]
+[AllowAnonymous]
+public async Task<IActionResult> ForgotPassword(
+    [FromBody] ForgotPasswordDto dto)
+{
+    await auth.ForgotPasswordAsync(dto);
+
+    return Ok(new
+    {
+        message = "If the email is registered, a password reset link will be sent."
+    });
+}
+
+[HttpPost("reset-password")]
+[AllowAnonymous]
+public async Task<IActionResult> ResetPassword(
+    [FromBody] ResetPasswordDto dto)
+{
+    await auth.ResetPasswordAsync(dto);
+
+    return Ok(new
+    {
+        message = "Password reset successfully. You can now log in."
+    });
+}
     }
 }

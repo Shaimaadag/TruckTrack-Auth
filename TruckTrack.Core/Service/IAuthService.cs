@@ -11,5 +11,10 @@ namespace TruckTrack.Core.Service
 
         Task ChangePasswordAsync(int userId, ChangePasswordDto dto);
         Task RegisterAsync(RegisterDto dto);
+        Task ForgotPasswordAsync(ForgotPasswordDto dto);
+
+        Task SendResetLinkAsync(string email);
+
+        Task ResetPasswordAsync(ResetPasswordDto dto);
     }
 }
