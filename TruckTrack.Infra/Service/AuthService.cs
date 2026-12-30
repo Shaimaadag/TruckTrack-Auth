@@ -14,7 +14,9 @@ namespace TruckTrack.Infra.Service
         AppDbContext context,
         IUserRepository users,
         IPasswordHasher hasher,
-        ITokenService tokens) : IAuthService
+        ITokenService tokens,
+        IRoleRepository roles,
+        IValidator<RegisterDto> registerValidator) : IAuthService
     {
         public async Task<AuthResponseDto> LoginAsync(LoginDto dto)
         {
@@ -97,5 +99,39 @@ namespace TruckTrack.Infra.Service
 
             await context.SaveChangesAsync();
         }
+        public async Task RegisterAsync(RegisterDto dto)
+{
+  
+    await registerValidator.ValidateAndThrowAsync(dto);
+
+
+    var email = dto.Email.Trim().ToLowerInvariant();
+
+    var existingUser = await users.GetByEmailAsync(email);
+
+    if (existingUser is not null)
+        throw new ConflictException("Email is already registered.");
+
+    // Get requested role
+    var role = await roles.GetByNameAsync(dto.RequestedRole);
+
+    if (role is null)
+        throw new NotFoundException("Role not found.");
+
+    // Create user
+    var user = new User
+    {
+        FullName = dto.FullName.Trim(),
+        Email = email,
+        PhoneNumber = dto.PhoneNumber.Trim(),
+        PasswordHash = hasher.Hash(dto.Password),
+        RoleId = role.Id,
+        IsActive = role.Name == "Driver",
+        MustChangePassword = false
+    };
+
+    // Save user
+    await users.CreateAsync(user);
+}
     }
 }

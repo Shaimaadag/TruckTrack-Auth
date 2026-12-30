@@ -17,4 +17,13 @@ public class RoleRepository(AppDbContext db)
             .Select(r => new RoleDto(r.Id, r.Name))
             .ToListAsync();
     }
+
+    public Task<RoleDto?> GetByNameAsync(string name)
+{
+    return db.Roles
+        .AsNoTracking()
+        .Where(r => r.Name == name)
+        .Select(r => new RoleDto(r.Id, r.Name))
+        .FirstOrDefaultAsync();
+}
 }

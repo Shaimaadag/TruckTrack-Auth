@@ -15,6 +15,19 @@ namespace TruckTrack.Api.Controllers
         public async Task<ActionResult<AuthResponseDto>> Login([FromBody] LoginDto dto)
             => Ok(await auth.LoginAsync(dto));
 
+            [HttpPost("register")]
+[AllowAnonymous]
+public async Task<IActionResult> Register([FromBody] RegisterDto dto)
+{
+    await auth.RegisterAsync(dto);
+
+    var message = dto.RequestedRole == "Dispatcher"
+        ? "Registration successful. Waiting for admin approval."
+        : "Registration successful. You can now log in.";
+
+    return StatusCode(StatusCodes.Status201Created, new { message });
+}
+
         [HttpPost("create-account")]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> CreateAccount([FromBody] CreateAccountDto dto)
