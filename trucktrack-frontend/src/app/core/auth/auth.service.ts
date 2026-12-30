@@ -26,6 +26,16 @@ export interface RegisterRequest {
   password: string;
   confirmPassword: string;
 }
+
+export interface ForgotPasswordRequest {
+  email: string;
+}
+
+export interface ResetPasswordRequest {
+  token: string;
+  newPassword: string;
+  confirmPassword: string;
+}
 const STORAGE_KEY = 'trucktrack.auth.v1';
 
 @Injectable({ providedIn: 'root' })
@@ -56,6 +66,26 @@ export class AuthService {
   register(data: RegisterRequest): Observable<{ message: string }> {
   return this.http.post<{ message: string }>(
     `${this.apiUrl}/register`,
+    data
+  );
+}
+
+forgotPassword(
+  data: ForgotPasswordRequest
+): Observable<{ message: string }> {
+
+  return this.http.post<{ message: string }>(
+    `${this.apiUrl}/forgot-password`,
+    data
+  );
+}
+
+resetPassword(
+  data: ResetPasswordRequest
+): Observable<{ message: string }> {
+
+  return this.http.post<{ message: string }>(
+    `${this.apiUrl}/reset-password`,
     data
   );
 }

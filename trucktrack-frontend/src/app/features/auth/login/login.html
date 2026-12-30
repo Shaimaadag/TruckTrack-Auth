@@ -26,6 +26,11 @@
         <input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="current-password" placeholder="Enter your password" />
         <button type="button" class="ghost password-toggle" (click)="showPassword.set(!showPassword())" [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'">{{ showPassword() ? 'Hide' : 'Show' }}</button>
       </div>
+      <div class="forgot-link">
+  <a routerLink="/forgot-password">
+    Forgot password?
+  </a>
+</div>
       @if (form.controls.password.touched && form.controls.password.invalid) { <small class="auth-error">Password is required.</small> }
       @if (error()) { <div class="auth-error error-panel" role="alert">{{ error() }}</div> }
       <button type="submit" class="primary sign-in" [disabled]="loading()">@if (loading()) { <span class="auth-spinner" aria-hidden="true"></span> Signing in… } @else { Sign in → }</button>

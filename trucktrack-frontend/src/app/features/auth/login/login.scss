@@ -39,3 +39,18 @@
 .account-note a:hover {
   text-decoration: underline;
 }
+.forgot-link {
+  text-align: right;
+  margin-top: 4px;
+}
+
+.forgot-link a {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.forgot-link a:hover {
+  text-decoration: underline;
+}

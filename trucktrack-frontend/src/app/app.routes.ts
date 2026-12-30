@@ -11,10 +11,14 @@ import { signedInGuard, workspaceGuard, workspaceChildGuard } from './core/auth/
 import { adminUsersGuard } from './features/users/users.guard';
 import { tripManagerGuard } from './features/trips/trips.guard';
 import { Register } from './features/auth/register/register';
+import { ResetPassword } from './features/auth/reset-password/reset-password';
+import { ForgotPassword } from './features/auth/forgot-password/forgot-password';
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: 'login', component: Login },
   { path: 'register', component: Register },
+  { path: 'forgot-password', component: ForgotPassword },
+  { path: 'reset-password', component: ResetPassword },
   { path: 'change-password', component: ChangePassword, canActivate: [signedInGuard] },
   { path: 'workspace/:role', component: MainLayout, canActivate: [workspaceGuard], canActivateChild: [workspaceChildGuard], children: [
     { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
