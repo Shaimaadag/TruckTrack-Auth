@@ -17,6 +17,15 @@ export interface AuthSession {
   user: AuthUser;
   mustChangePassword: boolean;
 }
+
+export interface RegisterRequest {
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  requestedRole: 'Driver' | 'Dispatcher';
+  password: string;
+  confirmPassword: string;
+}
 const STORAGE_KEY = 'trucktrack.auth.v1';
 
 @Injectable({ providedIn: 'root' })
@@ -43,6 +52,13 @@ export class AuthService {
       })
     );
   }
+
+  register(data: RegisterRequest): Observable<{ message: string }> {
+  return this.http.post<{ message: string }>(
+    `${this.apiUrl}/register`,
+    data
+  );
+}
 
   activeSession(): AuthSession | null {
     const value = this.state();

@@ -10,9 +10,11 @@ import { WorkspacePreview } from './features/workspace-preview/workspace-preview
 import { signedInGuard, workspaceGuard, workspaceChildGuard } from './core/auth/auth.guard';
 import { adminUsersGuard } from './features/users/users.guard';
 import { tripManagerGuard } from './features/trips/trips.guard';
+import { Register } from './features/auth/register/register';
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: 'login', component: Login },
+  { path: 'register', component: Register },
   { path: 'change-password', component: ChangePassword, canActivate: [signedInGuard] },
   { path: 'workspace/:role', component: MainLayout, canActivate: [workspaceGuard], canActivateChild: [workspaceChildGuard], children: [
     { path: '', redirectTo: 'dashboard', pathMatch: 'full' },

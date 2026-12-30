@@ -12,6 +12,12 @@
     <h1>Welcome back.</h1>
     <p class="muted">Sign in to your TruckTrack workspace.</p>
     <form [formGroup]="form" (ngSubmit)="submit()" class="panel pad auth-form" novalidate>
+      @if (successMessage()) {
+  <div class="success-panel" role="status">
+    <app-navigation-icon name="check" />
+    {{ successMessage() }}
+  </div>
+}
       <label for="email">Email address</label>
       <input id="email" type="email" formControlName="email" autocomplete="username" placeholder="you@company.com" />
       @if (form.controls.email.touched && form.controls.email.invalid) { <small class="auth-error">Enter a valid email address.</small> }
@@ -25,6 +31,9 @@
       <button type="submit" class="primary sign-in" [disabled]="loading()">@if (loading()) { <span class="auth-spinner" aria-hidden="true"></span> Signing in… } @else { Sign in → }</button>
       <small class="muted secure-note"><app-navigation-icon name="shield" /> Secure role-based access</small>
     </form>
-    <p class="muted account-note">Accounts are provided by your administrator.</p>
+    <p class="muted account-note">
+  Don't have an account?
+  <a routerLink="/register">Register</a>
+</p>
   </div></div>
 </div>

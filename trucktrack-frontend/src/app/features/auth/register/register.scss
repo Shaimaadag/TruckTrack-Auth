@@ -1,0 +1,182 @@
+@use '../login/login';
+
+:host {
+  display: block;
+}
+
+/* Register Panel */
+
+.loginpanel {
+  padding: 24px 30px;
+}
+
+.loginpanel > div {
+  width: min(460px, 100%);
+}
+
+.loginpanel h1 {
+  margin: 8px 0;
+}
+
+.loginpanel form {
+  margin-top: 18px;
+}
+
+/* Form */
+
+.auth-form {
+  display: grid;
+  gap: 7px;
+  padding: 22px;
+}
+
+.auth-form label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+/* Inputs */
+
+.auth-form input,
+.auth-form select {
+  width: 100%;
+  height: 44px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+  border-color: var(--accent);
+}
+
+/* Password Fields */
+
+.password-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrap input {
+  width: 100%;
+  padding-right: 75px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--accent);
+  background: transparent;
+  border: none;
+}
+
+.password-toggle:hover {
+  transform: translateY(-50%);
+  background: #19e5ca12;
+}
+
+/* Validation */
+
+.auth-error {
+  color: var(--red);
+  font-size: 12px;
+}
+
+.auth-form input.ng-invalid.ng-touched,
+.auth-form select.ng-invalid.ng-touched {
+  border-color: var(--red);
+}
+
+/* Dispatcher Approval Message */
+
+.role-note {
+  color: var(--amber);
+  font-size: 12px;
+}
+
+/* Register Button */
+
+.register-btn {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.register-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* Login Link */
+
+.account-note {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+.account-note a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.account-note a:hover {
+  text-decoration: underline;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 780px) {
+
+  .login {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .loginhero {
+    min-height: auto;
+    padding: 22px;
+  }
+
+  .loginhero > :not(.brand) {
+    display: none;
+  }
+
+  .loginhero .brand {
+    margin: 0;
+    justify-content: center;
+  }
+
+  .loginpanel {
+    padding: 24px 18px;
+    align-items: flex-start;
+  }
+
+  .loginpanel h1 {
+    font-size: 27px;
+  }
+
+  .auth-form {
+    padding: 16px;
+    gap: 7px;
+  }
+
+  .auth-form input,
+  .auth-form select {
+    font-size: 16px;
+  }
+
+}
