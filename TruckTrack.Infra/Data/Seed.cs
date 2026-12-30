@@ -26,14 +26,18 @@ public static class DbSeeder
         await context.SaveChangesAsync(cancellationToken);
 
         // 2. Users: 1 Admin, 2 Dispatchers, 6 Drivers
-        var defaultPasswordHash = HashPassword("TruckTrack@2026!");
+        var demoAdminPassword =
+    Environment.GetEnvironmentVariable("TRUCKTRACK_DEMO_ADMIN_PASSWORD");
+
+if (string.IsNullOrWhiteSpace(demoAdminPassword))
+    return;
 
         var adminUser = new User
         {
             Role = adminRole,
             FullName = "Tariq Mansour",
             Email = "admin@trucktrack.local",
-            PasswordHash = defaultPasswordHash,
+            PasswordHash = HashPassword(demoAdminPassword),
             PhoneNumber = "+962790000001",
             PhotoUrl = "/uploads/avatars/admin.png",
             IsActive = true,
@@ -45,7 +49,7 @@ public static class DbSeeder
             Role = dispatcherRole,
             FullName = "Nadia Al-Khatib",
             Email = "dispatcher1@trucktrack.local",
-            PasswordHash = defaultPasswordHash,
+            PasswordHash = HashPassword(GenerateSecureToken()),
             PhoneNumber = "+962790000002",
             PhotoUrl = "/uploads/avatars/dispatcher1.png",
             IsActive = true,
@@ -57,7 +61,7 @@ public static class DbSeeder
             Role = dispatcherRole,
             FullName = "Zaid Haddad",
             Email = "dispatcher2@trucktrack.local",
-            PasswordHash = defaultPasswordHash,
+            PasswordHash = HashPassword(GenerateSecureToken()),
             PhoneNumber = "+962790000003",
             PhotoUrl = "/uploads/avatars/dispatcher2.png",
             IsActive = true,
@@ -71,7 +75,7 @@ public static class DbSeeder
                 Role = driverRole,
                 FullName = "Omar Qasem",
                 Email = "driver1@trucktrack.local",
-                PasswordHash = defaultPasswordHash,
+                PasswordHash = HashPassword(GenerateSecureToken()),
                 PhoneNumber = "+962790000101",
                 PhotoUrl = "/uploads/avatars/driver1.png",
                 LicenceNumber = "JO-DRV-1001",
@@ -84,7 +88,7 @@ public static class DbSeeder
                 Role = driverRole,
                 FullName = "Khaled Smadi",
                 Email = "driver2@trucktrack.local",
-                PasswordHash = defaultPasswordHash,
+                PasswordHash = HashPassword(GenerateSecureToken()),
                 PhoneNumber = "+962790000102",
                 PhotoUrl = "/uploads/avatars/driver2.png",
                 LicenceNumber = "JO-DRV-1002",
@@ -97,7 +101,7 @@ public static class DbSeeder
                 Role = driverRole,
                 FullName = "Yousef Abbadi",
                 Email = "driver3@trucktrack.local",
-                PasswordHash = defaultPasswordHash,
+                PasswordHash = HashPassword(GenerateSecureToken()),
                 PhoneNumber = "+962790000103",
                 PhotoUrl = "/uploads/avatars/driver3.png",
                 LicenceNumber = "JO-DRV-1003",
@@ -110,7 +114,7 @@ public static class DbSeeder
                 Role = driverRole,
                 FullName = "Rami Darwish",
                 Email = "driver4@trucktrack.local",
-                PasswordHash = defaultPasswordHash,
+                PasswordHash = HashPassword(GenerateSecureToken()),
                 PhoneNumber = "+962790000104",
                 PhotoUrl = "/uploads/avatars/driver4.png",
                 LicenceNumber = "JO-DRV-1004",
@@ -123,7 +127,7 @@ public static class DbSeeder
                 Role = driverRole,
                 FullName = "Mahmoud Jarrah",
                 Email = "driver5@trucktrack.local",
-                PasswordHash = defaultPasswordHash,
+                PasswordHash = HashPassword(GenerateSecureToken()),
                 PhoneNumber = "+962790000105",
                 PhotoUrl = "/uploads/avatars/driver5.png",
                 LicenceNumber = "JO-DRV-1005",
@@ -136,7 +140,7 @@ public static class DbSeeder
                 Role = driverRole,
                 FullName = "Samer Nabulsi",
                 Email = "driver6@trucktrack.local",
-                PasswordHash = defaultPasswordHash,
+                PasswordHash = HashPassword(GenerateSecureToken()),
                 PhoneNumber = "+962790000106",
                 PhotoUrl = "/uploads/avatars/driver6.png",
                 LicenceNumber = "JO-DRV-1006",

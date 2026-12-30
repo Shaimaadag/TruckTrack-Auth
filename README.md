@@ -164,3 +164,4 @@ http://localhost:4200
 Shaimaa
 
 Authentication assignment based on the TruckTrack team project.
+| Optional demo data | TRUCKTRACK_DEMO_ADMIN_PASSWORD | Optional administrator password for initial demo data seeding |
