@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <UserSecretsId>201e4d14-2002-4910-a670-1aafead0bce2</UserSecretsId>
+    <UserSecretsId>TruckTrack-Auth-Shaimaa</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
